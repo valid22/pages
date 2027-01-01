@@ -21,17 +21,18 @@
       <img class="ph" src="photo.webp" alt="Photo of Vigneshwaran Siva Sankaran" width="200" height="200">
       <h1>Vigneshwaran<br>Siva Sankaran</h1>
       <p class="head">Applied AI engineer building LLM agents and the ML systems behind them</p>
-      <p class="intro">I build agents that work inside real software, plus the training, serving and inference pipelines they run on.</p>
+      <p class="intro">I build agents that work inside real software, plus the training, serving and inference pipelines they run on. I've shipped AI features working directly with clients.</p>
       <p class="open">Open to full-time roles in applied AI and agents, forward deployed engineering, and ML engineering.</p>
       <nav aria-label="Sections">
         <ul class="toc">
           <li><a href="#work">Projects</a></li>
           <li><a href="#exp">Experience</a></li>
+          <li><a href="#oss">Open source</a></li>
           <li><a href="#edu">Education</a></li>
           <li><a href="#skills">Skills</a></li>
         </ul>
       </nav>
-      <div class="soc"><span>San Diego, CA</span><a href="mailto:vigneshwaran.siva2002@gmail.com">vigneshwaran.siva2002@gmail.com</a><a href="https://github.com/valid22">GitHub ↗</a><a href="https://www.linkedin.com/in/dote10110/">LinkedIn ↗</a></div>
+      <div class="soc"><span>Mountain View, CA</span><a href="mailto:vigneshwaran.siva2002@gmail.com">vigneshwaran.siva2002@gmail.com</a><a href="https://github.com/valid22">GitHub ↗</a><a href="https://www.linkedin.com/in/dote10110/">LinkedIn ↗</a></div>
     </aside>
     <main>
       <section id="work">
@@ -40,7 +41,7 @@
           <div class="w">Agents</div>
           <div>
             <h3>Mime AI</h3>
-            <p>A vision agent that uses Set-of-Marks to discover workflows in UI-heavy apps. It compiles successful runs into versioned JSON so Playwright can replay them with no further model calls, and pauses for operator approval on risky actions.</p>
+            <p>A vision agent that uses Set-of-Marks to discover workflows in UI-heavy apps. It compiles successful runs into versioned JSON so Playwright can replay them with no further model calls, and I used that replay to verify a workflow across two mock-app variants. Risky actions pause for operator approval.</p>
             <div class="chips"><span>Vision agents and workflow replay</span></div>
             <div class="l"><a href="https://github.com/valid22/InterfaceAI-Mime">GitHub ↗</a></div>
           </div>
@@ -55,21 +56,39 @@
           </div>
         </article>
         <article class="it">
-          <div class="w">Ranking</div>
+          <div class="w">Agent tooling</div>
           <div>
-            <h3>Twitch Recommender</h3>
-            <p>Predicts the next live channel a viewer will join. It reached <strong>0.87 HitRate@10</strong> offline on channels new to the viewer.</p>
-            <div class="chips"><span>Ranking and recommenders</span></div>
-            <div class="l"><a href="https://gamma.app/docs/r1ccblzos3iiiv7">Write-up ↗</a></div>
+            <h3>Alibi.AI</h3>
+            <p>Records each inbound API call together with the SQL and Redis changes it made, then replays the case against a real sandbox and diffs the rows and keys it touched. A regression that still returns 200 OK but writes the wrong data fails the run. It has Python and Node SDKs, a control plane, a docs site and CI. Early alpha.</p>
+            <div class="chips"><span>Record and verify API side effects</span></div>
+            <div class="l"><a href="https://github.com/valid22/alibi-ai">GitHub ↗</a></div>
           </div>
         </article>
         <article class="it">
-          <div class="w">Systems</div>
+          <div class="w">Agent tooling</div>
           <div>
-            <h3>torq.py</h3>
-            <p>Strongly timed concurrency for Python. Concurrent shreds share one exact clock, so audio, cues, simulations and lab protocols stay sample-exact without wall-clock sleeps. Published on PyPI as torqpy.</p>
-            <div class="chips"><span>Concurrent Python on one logical clock</span></div>
-            <div class="l"><a href="https://github.com/valid22/torq.py">GitHub ↗</a><a href="https://pypi.org/project/torqpy/">PyPI ↗</a></div>
+            <h3>gdrive-mcp-server</h3>
+            <p>An MCP server for Google Drive that works with several signed-in accounts at once, so an assistant can search and read files across work and personal Drives in one conversation. It runs over stdio for local clients or streamable HTTP for remote use.</p>
+            <div class="chips"><span>Multi-account MCP server</span></div>
+            <div class="l"><a href="https://github.com/valid22/gdrive-mcp-server">GitHub ↗</a></div>
+          </div>
+        </article>
+        <article class="it">
+          <div class="w">Multimodal AI</div>
+          <div>
+            <h3>Synapse</h3>
+            <p>I co-built a React and TypeScript interface that combines voice, hand tracking and LLM tool calls to produce interactive graphs and 3D scenes at query time. It demonstrated eight output types.</p>
+            <div class="chips"><span>Multimodal AI interface</span></div>
+            <div class="l"><a href="https://devpost.com/software/synapse-v58wox">Devpost ↗</a></div>
+          </div>
+        </article>
+        <article class="it">
+          <div class="w">Ranking</div>
+          <div>
+            <h3>Twitch Recommender</h3>
+            <p>Predicts the next live channel a viewer joins. I benchmarked four recommenders on 5,000 held-out events with a time-based split, ranking only channels live at session start. Item-based Jaccard reached <strong>0.87 discovery HitRate@10</strong>, about 3x the popularity baseline offline.</p>
+            <div class="chips"><span>Live-channel recommendations, UC San Diego</span></div>
+            <div class="l"><a href="https://gamma.app/docs/r1ccblzos3iiiv7">Write-up ↗</a></div>
           </div>
         </article>
         <article class="it">
@@ -82,21 +101,21 @@
           </div>
         </article>
         <article class="it">
-          <div class="w">Deep learning</div>
+          <div class="w">ML</div>
           <div>
-            <h3>RiboSense</h3>
-            <p>An LSTM-based detector in TensorFlow that finds riboswitches in RNA sequences. It reached <strong>0.98 ROC AUC</strong>, 0.95 recall and 0.92 precision. PI: Dr. Ashok Palaniappan.</p>
-            <div class="chips"><span>Undergraduate research in sequence modeling</span></div>
-            <div class="l"><a href="https://github.com/APalaniaLab/RiboSense">GitHub ↗</a><a href="https://ribo.itsdote.tech/">Live demo ↗</a></div>
+            <h3>SkillRank</h3>
+            <p>A skill rating and matchmaking simulator for 5v5 games that compares five rating systems, including Elo, Glicko-2 and a PyTorch contrastive skill embedding. It includes a four-signal smurf detector and a 60-day simulation of 5,000 players and about 80K matches.</p>
+            <div class="chips"><span>Skill rating and matchmaking</span></div>
+            <div class="l"><a href="https://github.com/valid22/project-skill">GitHub ↗</a></div>
           </div>
         </article>
         <article class="it">
           <div class="w">Systems</div>
           <div>
-            <h3>Timeline</h3>
-            <p>An open-source Club Penguin server emulator in Python with Twisted. One event-driven server handles AS2 and AS3 clients at the same time, with MySQL, Redis and real-time chat moderation.</p>
-            <div class="chips"><span>Event-driven game server</span></div>
-            <div class="l"><a href="https://github.com/Times-0/Timeline">GitHub ↗</a><a href="https://times-0.github.io/">Docs ↗</a></div>
+            <h3>torq.py</h3>
+            <p>Strongly timed concurrency for Python. Concurrent shreds share one exact clock, so audio, cues, simulations and lab protocols stay sample-exact without wall-clock sleeps. Published on PyPI as torqpy.</p>
+            <div class="chips"><span>Concurrent Python on one logical clock</span></div>
+            <div class="l"><a href="https://github.com/valid22/torq.py">GitHub ↗</a><a href="https://pypi.org/project/torqpy/">PyPI ↗</a></div>
           </div>
         </article>
       </section>
@@ -106,55 +125,66 @@
           <div class="w">Apr 2026 to Jun 2026</div>
           <div>
             <h3>Vikk AI <span>· ML Engineer Intern</span></h3>
-            <p>I worked with Vikk AI's CTO to detect legal intent and find signals for when to show ads in sensitive user conversations, with privacy as a priority throughout. I fine-tuned foundation models including <strong>Legal-BERT</strong> and automated parts of the data and training pipelines. I delivered a <strong>four-model pipeline</strong> served through an API. The company projected it would lift monthly product sales value from $947K to $1.67M.</p>
+            <p>I worked with Vikk AI's CTO on legal intent and conversion signals in sensitive user conversations, with privacy as a priority throughout. I trained an XGBoost conversion-ranking model on conversation embeddings and engineered features, lifting offline PR-AUC from <strong>0.100 to 0.194</strong>. The top-scored decile converted at 3.7x the historical base rate. I served the scores with asynchronous SHAP explanations through a FastAPI endpoint at <strong>50 ms p95</strong> in Locust load tests.</p><p>I fine-tuned foundation models, including Legal-BERT, on 120K+ legal conversations for intent and clause classification. Legal-intent PR-AUC reached <strong>0.421</strong>, a 40% relative gain over a keyword baseline. I also built an internal model evaluation tool and delivered a four-model pipeline served through an API. The company projected it would lift monthly product sales value from $947K to $1.67M.</p>
           </div>
         </div>
         <div class="it">
           <div class="w">Jul 2023 to Jun 2025</div>
           <div>
-            <h3>RSKD Labs <span>· Software Engineer</span></h3>
-            <p>I wore software and ML engineer hats at a startup building two products. For a security-focused drone suite, I connected mission planning and flight controllers to a simulator and worked in C++ and Unreal Engine when the simulation needed it. For the EdTech product, I trained <strong>PyTorch</strong> models, built computer vision pipelines that track faces across video frames, and shipped <strong>LLM-powered APIs</strong>. I automated CI/CD from GitHub to production and cut build time by <strong>nearly 80%</strong>.</p>
+            <h3>RSKD Labs <span>· Software Engineer (AI &amp; ML)</span></h3>
+            <p>I worked directly with an ed-tech client to benchmark a prompted LLM against a PyTorch model, then shipped AI-generated feedback that saves about <strong>12 hours of manual work a week</strong>. I built a Python and SQL batch training pipeline on 1M+ student records and shipped school forecasts from a five-tier PyTorch model that reached <strong>0.72 quadratic weighted kappa</strong>, with about 80% of predictions within one tier. I also built computer vision pipelines that track faces across video frames.</p><p>For a security-focused drone suite, I connected mission planning and flight controllers to a simulator and worked in C++ and Unreal Engine when the simulation needed it. Across three applications, I cut production API p95 latency from <strong>310 ms to 75 ms</strong> with async processing, pooling and Redis caching. I automated CI/CD from GitHub to production on AWS, which cut build time by <strong>nearly 80%</strong>. I reviewed PRs and mentored three engineering interns.</p>
           </div>
         </div>
         <div class="it">
           <div class="w">Jan 2023 to May 2023</div>
           <div>
-            <h3>Zoho <span>· Software Developer Engineer Intern</span></h3>
-            <p>On Zoho Payroll I built <strong>REST APIs</strong> and saw two of my endpoints go live. I traced a slow payroll query through its execution plan and tuned the indexes to bring it from <strong>five seconds to one</strong>.</p>
+            <h3>Zoho <span>· Software Development Engineer Intern</span></h3>
+            <p>On Zoho Payroll I built 10+ Java REST APIs, shipped two endpoints to production and handled production alerts. I traced a slow payroll query through its execution plan and tuned the indexes to bring it from <strong>five seconds to one</strong>. The fix shipped in the next release.</p>
           </div>
         </div>
         <p class="note">Earlier, I led SASTRA's cybersecurity team to #5 in India and did a research internship at the ICMR National Institute for Research in Tuberculosis.</p>
       </section>
+      <section id="oss">
+        <h2>Open source</h2>
+        <div class="it">
+          <div class="w">Issue #85960</div>
+          <div>
+            <h3>CPython <span>· asyncio object retention</span></h3>
+            <p>I reproduced a Python 3.8 asyncio issue and isolated the object retention to one of three disconnect scenarios. A CPython contributor traced it to an exception in connection cleanup.</p><div class="l"><a href="https://github.com/python/cpython/issues/85960">Issue ↗</a></div>
+          </div>
+        </div>
+      </section>
       <section id="edu">
         <h2>Education</h2>
         <div class="it">
-          <div class="w">Graduated Dec 2026</div>
+          <div class="w">Jul 2025 to Dec 2026</div>
           <div>
-            <h3>UC San Diego <span>· MS in Business Analytics</span></h3>
-            <p>Coursework in machine learning, recommender systems, statistical models and scalable systems. Rady Scholarship.</p>
+            <h3>UC San Diego <span>· M.S. in Business Analytics</span></h3>
+            <p>Coursework in generative AI, machine learning and recommender systems, statistical models and scalable systems. Rady Scholarship.</p>
           </div>
         </div>
         <div class="it">
-          <div class="w">2020 to 2023</div>
+          <div class="w">Aug 2020 to Jun 2023</div>
           <div>
             <h3>IIT Madras <span>· Diploma in Data Science and Programming</span></h3>
-            <p>Machine learning, statistics, databases and app development. Best Project Award.</p>
+            <p>Machine learning, statistics, databases and app development. Best Project Award for app development.</p>
           </div>
         </div>
         <div class="it">
-          <div class="w">2019 to 2023</div>
+          <div class="w">Jul 2019 to May 2023</div>
           <div>
-            <h3>SASTRA University <span>· B.Tech. in Biotechnology</span></h3>
-            <p>First Class Distinction. My final-year research, RiboSense, got me into deep learning.</p>
+            <h3>SASTRA University <span>· B.Tech. in Biotechnology, Minor in AI</span></h3>
+            <p>First Class Distinction. My final-year research, RiboSense, was an LSTM detector for riboswitches in RNA sequences that reached <strong>0.98 ROC AUC</strong>, with Dr. Ashok Palaniappan as PI.</p><div class="l"><a href="https://github.com/APalaniaLab/RiboSense">RiboSense ↗</a><a href="https://ribo.itsdote.tech/">Live demo ↗</a></div>
           </div>
         </div>
       </section>
       <section id="skills">
         <h2>Skills</h2>
         <dl>
-          <dt>Languages</dt><dd>Python, SQL, C++, Bash</dd>
-          <dt>ML and AI</dt><dd>PyTorch, TensorFlow, Transformers, XGBoost, Optuna, SHAP, model evaluation, computer vision</dd>
-          <dt>Backend and cloud</dt><dd>FastAPI, PostgreSQL, Redis, Celery, Docker, AWS, CI/CD</dd>
+          <dt>Agents and LLMs</dt><dd>LLM tool calling, MCP servers, vision agents, Playwright, Transformers, fine-tuning, model evaluation</dd>
+          <dt>ML</dt><dd>PyTorch, TensorFlow, XGBoost, Optuna, SHAP, ranking, retrieval, recommenders, computer vision</dd>
+          <dt>Languages</dt><dd>Python, SQL, Java, TypeScript, JavaScript, C++, Bash</dd>
+          <dt>Backend and cloud</dt><dd>FastAPI, REST APIs, React, PostgreSQL, Redis, Celery, Docker, AWS (Lambda, RDS, API Gateway), CI/CD, Sentry, Locust</dd>
           <dt>AI coding tools</dt><dd>Cursor, Claude Code, Codex</dd>
         </dl>
         <p class="note">Off hours I play VALORANT, Apex and CS, plus Zelda, RDR and GTA. Genshin Impact is my gacha trap.</p>
